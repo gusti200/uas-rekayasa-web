@@ -31,8 +31,8 @@
                     <tr>
                         <td>{{ $t->id }}</td>
                         <td>
-                            @if ($t->gambar)
-                                <img class="thumb" src="{{ asset('storage/'.$t->gambar) }}" alt="{{ $t->nama_tanaman }}">
+                            @if ($t->gambar_url)
+                                <img class="thumb" src="{{ $t->gambar_url }}" alt="{{ $t->nama_tanaman }}">
                             @else
                                 <span class="text-muted">-</span>
                             @endif

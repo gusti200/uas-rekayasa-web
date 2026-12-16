@@ -6,6 +6,8 @@ use App\Http\Controllers\TanamanController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/tanaman/{id}/gambar', [TanamanController::class, 'gambar'])
+    ->whereNumber('id')->name('tanaman.gambar');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');

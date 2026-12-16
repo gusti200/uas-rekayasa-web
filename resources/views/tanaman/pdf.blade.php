@@ -25,9 +25,11 @@
                 <tr>
                     <td>{{ $t->id }}</td>
                     <td>
-                        @if ($t->gambar && file_exists(public_path('storage/'.$t->gambar)))
-                            <img src="{{ public_path('storage/'.$t->gambar) }}">
-                        @else - @endif
+                    @if ($t->gambar_data)
+                        <img src="data:{{ $t->gambar_mime }};base64,{{ $t->gambar_data }}">
+                    @elseif ($t->gambar && file_exists(public_path('storage/'.$t->gambar)))
+                        <img src="{{ public_path('storage/'.$t->gambar) }}">
+                    @else - @endif
                     </td>
                     <td>{{ $t->nama_tanaman }}</td>
                     <td>{{ $t->jenis }}</td>

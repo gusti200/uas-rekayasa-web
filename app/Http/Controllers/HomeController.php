@@ -8,7 +8,7 @@ class HomeController extends Controller
 {
     public function index()
     {
-        $tanaman = Tanaman::latest()->get();
+        $tanaman = Tanaman::ringkas()->latest()->get();
 
         return view('home', compact('tanaman'));
     }

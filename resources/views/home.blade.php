@@ -26,9 +26,9 @@
              data-umur="{{ $t->umur }} bulan"
              data-lokasi="{{ $t->lokasi_penanaman }}"
              data-rawat="{{ $t->jenis_perawatan }}"
-             data-gambar="{{ $t->gambar ? asset('storage/'.$t->gambar) : '' }}">
-            @if ($t->gambar)
-                <img src="{{ asset('storage/'.$t->gambar) }}" alt="{{ $t->nama_tanaman }}">
+             data-gambar="{{ $t->gambar_url ?? '' }}">
+        @if ($t->gambar_url)
+                <img src="{{ $t->gambar_url }}" alt="{{ $t->nama_tanaman }}">
             @else
                 <div class="tanpa-gambar"><i class="bi bi-image"></i></div>
             @endif
